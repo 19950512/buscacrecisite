@@ -1,4 +1,3 @@
-// components/ConsultaCard.tsx
 import Image from "next/image";
 
 interface ConsultaCardProps {
@@ -8,31 +7,37 @@ interface ConsultaCardProps {
   photoUrl: string;
 }
 
-const ConsultaCard: React.FC<ConsultaCardProps> = ({ creci, data, status, photoUrl }) => {
+const ConsultaCard: React.FC<ConsultaCardProps> = ({
+  creci,
+  data,
+  status,
+  photoUrl,
+}) => {
+  const isAtivo = status?.toLowerCase() === "ativo";
+
   return (
-    <div className="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg shadow-md text-gray-900 dark:text-gray-100 transition-colors">
-      <div className="flex items-center space-x-4">
+    <div className="flex items-center gap-3 rounded-lg border border-border bg-secondary p-3 transition-colors hover:bg-primary/5">
+      <div className="relative h-10 w-10 flex-shrink-0 overflow-hidden rounded-lg">
         <Image
-          width={48}
-          height={48}
           src={photoUrl || "/user-default.jpg"}
           alt={`Foto do corretor ${creci}`}
-          className="w-12 h-12 rounded-full object-cover"
+          className="object-cover"
+          fill
+          sizes="40px"
         />
-        <div className="text-sm">
-          <p><strong>CRECI:</strong> {creci}</p>
-          <p><strong>Data:</strong> {data}</p>
-          <p>
-            <strong>Status:</strong>{" "}
-            <span className={
-              status.toLowerCase() === "ativo"
-                ? "text-green-600 dark:text-green-400"
-                : "text-red-600 dark:text-red-400"
-            }>
-              {status}
-            </span>
-          </p>
+      </div>
+      <div className="min-w-0 flex-1">
+        <div className="flex items-center gap-2">
+          <span className="truncate text-sm font-semibold text-foreground">
+            {creci}
+          </span>
+          <span
+            className={`inline-flex h-1.5 w-1.5 flex-shrink-0 rounded-full ${
+              isAtivo ? "bg-success" : "bg-error"
+            }`}
+          />
         </div>
+        <p className="mt-0.5 text-xs text-muted">{data}</p>
       </div>
     </div>
   );

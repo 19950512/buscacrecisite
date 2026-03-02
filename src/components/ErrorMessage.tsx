@@ -1,27 +1,27 @@
 const ErrorMessage: React.FC<{ message: string }> = ({ message }) => {
-    return (
-      <div className="w-full max-w-lg mx-auto bg-red-500 text-white p-4 rounded-lg shadow-lg mt-4">
-        <div className="flex items-center gap-4">
-          <div className="w-6 h-6 bg-white text-red-500 rounded-full flex items-center justify-center">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              className="w-4 h-4"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M18 12H6M12 6v12"
-              />
-            </svg>
-          </div>
-          <p className="font-semibold">{message}</p>
-        </div>
+  return (
+    <div className="flex items-center gap-3 rounded-xl border border-error/30 bg-error/10 p-4">
+      <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-error/20">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="text-error"
+        >
+          <circle cx="12" cy="12" r="10" />
+          <line x1="15" y1="9" x2="9" y2="15" />
+          <line x1="9" y1="9" x2="15" y2="15" />
+        </svg>
       </div>
-    );
-  };
+      <p className="text-sm font-medium text-error">{message}</p>
+    </div>
+  );
+};
+
 export default ErrorMessage;
   

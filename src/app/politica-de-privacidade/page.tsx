@@ -1,45 +1,94 @@
-// src/pages/privacidade.tsx
+import { Metadata } from "next";
 import Link from "next/link";
-import { FC } from "react";
 
-const Privacidade: FC = () => (
-  <div className="min-h-screen bg-white dark:bg-gray-900 relative">
-    <main className="container w-full max-w-screen-lg mx-auto px-6 py-4 mt-20">
-      <h1 className="text-4xl font-extrabold text-center text-gray-800 dark:text-white mb-12">
-        Política de Privacidade
-      </h1>
+export const metadata: Metadata = {
+  title: "Política de Privacidade",
+  description:
+    "Política de privacidade do Busca CRECI. Transparência sobre armazenamento e uso de dados.",
+  alternates: { canonical: "/politica-de-privacidade" },
+};
 
-      <section className="mb-10">
-        <p className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
-          O <strong>Busca CRECI</strong> respeita sua privacidade. Nosso compromisso é garantir a transparência sobre o uso de informações consultadas e os dados técnicos envolvidos no funcionamento do serviço.
-        </p>
-      </section>
+export default function Privacidade() {
+  return (
+    <div className="min-h-screen pb-16 pt-28 sm:pt-32">
+      <div className="mx-auto max-w-3xl px-4 sm:px-6">
+        <div className="mb-10 text-center">
+          <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+            Política de Privacidade
+          </h1>
+          <p className="mt-3 text-sm text-muted">
+            Última atualização: Janeiro de 2025
+          </p>
+        </div>
 
-      <section className="mb-10">
-        <h2 className="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Armazenamento Temporário</h2>
-        <p className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
-          Quando um CRECI é consultado, os dados públicos retornados são armazenados temporariamente por até 3 meses para evitar sobrecarga nas fontes oficiais e garantir performance na entrega. A data da última atualização é exibida ao usuário.
-        </p>
-        <p className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed mt-2">
-          Nenhuma informação é vendida ou compartilhada com terceiros.
-        </p>
-      </section>
+        <div className="space-y-6">
+          <section className="rounded-xl border border-border bg-card p-6">
+            <p className="text-sm leading-relaxed text-muted">
+              O <strong className="text-foreground">BuscaCRECI</strong> respeita
+              sua privacidade. Nosso compromisso é garantir a transparência sobre
+              o uso de informações consultadas e os dados técnicos envolvidos no
+              funcionamento do serviço.
+            </p>
+          </section>
 
-      <section className="mb-10">
-        <h2 className="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Cookies e Informações Técnicas</h2>
-        <p className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
-          Utilizamos cookies estritamente necessários para funcionalidades básicas e segurança. Registramos IP, navegador e data/hora da consulta unicamente para auditoria e combate a abusos.
-        </p>
-      </section>
+          <section className="rounded-xl border border-border bg-card p-6">
+            <h2 className="mb-3 flex items-center gap-2 text-lg font-bold text-foreground">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+              </svg>
+              Armazenamento Temporário
+            </h2>
+            <p className="text-sm leading-relaxed text-muted">
+              Quando um CRECI é consultado, os dados públicos retornados são
+              armazenados temporariamente por até 3 meses para evitar sobrecarga
+              nas fontes oficiais e garantir performance. A data da última
+              atualização é exibida ao usuário.
+            </p>
+            <div className="mt-3 rounded-lg bg-success/10 p-3">
+              <p className="text-xs font-medium text-success">
+                ✓ Nenhuma informação é vendida ou compartilhada com terceiros.
+              </p>
+            </div>
+          </section>
 
-      <section className="mb-10">
-        <h2 className="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">Remoção de Dados</h2>
-        <p className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
-          Caso deseje que uma consulta armazenada temporariamente seja removida antes do prazo padrão, entre em contato conosco através do Discord <Link href="https://discord.gg/B4pXbCd22b" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">aqui</Link>.
-        </p>
-      </section>
-    </main>
-  </div>
-);
+          <section className="rounded-xl border border-border bg-card p-6">
+            <h2 className="mb-3 flex items-center gap-2 text-lg font-bold text-foreground">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+              Cookies e Informações Técnicas
+            </h2>
+            <p className="text-sm leading-relaxed text-muted">
+              Utilizamos cookies estritamente necessários para funcionalidades
+              básicas e segurança. Registramos IP, navegador e data/hora da
+              consulta unicamente para auditoria e combate a abusos.
+            </p>
+          </section>
 
-export default Privacidade;
+          <section className="rounded-xl border border-border bg-card p-6">
+            <h2 className="mb-3 flex items-center gap-2 text-lg font-bold text-foreground">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary">
+                <polyline points="3 6 5 6 21 6" />
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+              </svg>
+              Remoção de Dados
+            </h2>
+            <p className="text-sm leading-relaxed text-muted">
+              Caso deseje que uma consulta armazenada temporariamente seja
+              removida antes do prazo padrão, entre em contato conosco pelo{" "}
+              <Link
+                href="https://discord.gg/B4pXbCd22b"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-primary hover:underline"
+              >
+                Discord
+              </Link>
+              .
+            </p>
+          </section>
+        </div>
+      </div>
+    </div>
+  );
+}

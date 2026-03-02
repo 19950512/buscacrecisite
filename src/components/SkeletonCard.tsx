@@ -1,23 +1,39 @@
 const SkeletonCard: React.FC = () => {
-    return (
-      <div className="bg-white shadow-lg rounded-lg p-6 max-w-lg w-full mx-auto dark:bg-gray-800">
-        <div className="flex items-center gap-4 mb-4">
-          <div className="w-16 h-16 bg-gray-300 rounded-full animate-pulse"></div>
-          <div className="flex flex-col gap-2 w-full">
-            <div className="h-6 bg-gray-300 rounded w-1/2 animate-pulse"></div>
-            <div className="h-4 bg-gray-300 rounded w-1/3 animate-pulse"></div>
+  return (
+    <div className="w-full overflow-hidden rounded-xl border border-border bg-card">
+      {/* Gradient bar skeleton */}
+      <div className="h-1.5 w-full animate-pulse bg-border" />
+
+      <div className="p-5 sm:p-6">
+        {/* Profile skeleton */}
+        <div className="flex items-start gap-4">
+          <div className="h-16 w-16 flex-shrink-0 animate-pulse rounded-xl bg-secondary" />
+          <div className="flex-1 space-y-2">
+            <div className="h-5 w-3/4 animate-pulse rounded-lg bg-secondary" />
+            <div className="flex gap-2">
+              <div className="h-5 w-16 animate-pulse rounded-full bg-secondary" />
+              <div className="h-5 w-24 animate-pulse rounded-full bg-secondary" />
+            </div>
           </div>
         </div>
-        <div className="mt-4">
-          <div className="h-4 bg-gray-300 rounded w-3/4 animate-pulse mb-2"></div>
-          <div className="h-4 bg-gray-300 rounded w-1/2 animate-pulse mb-2"></div>
-          <div className="h-4 bg-gray-300 rounded w-1/2 animate-pulse mb-2"></div>
-          <div className="h-4 bg-gray-300 rounded w-1/3 animate-pulse mb-2"></div>
-          <div className="h-4 bg-gray-300 rounded w-2/3 animate-pulse mb-2"></div>
+
+        {/* Info grid skeleton */}
+        <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="h-16 animate-pulse rounded-lg bg-secondary" />
+          <div className="h-16 animate-pulse rounded-lg bg-secondary" />
+        </div>
+
+        {/* Contact skeleton */}
+        <div className="mt-5 border-t border-border pt-4">
+          <div className="mb-3 h-3 w-20 animate-pulse rounded bg-secondary" />
+          <div className="flex gap-2">
+            <div className="h-8 w-28 animate-pulse rounded-lg bg-secondary" />
+            <div className="h-8 w-36 animate-pulse rounded-lg bg-secondary" />
+          </div>
         </div>
       </div>
-    );
-  };
-  
+    </div>
+  );
+};
 
 export default SkeletonCard;
